@@ -1,0 +1,236 @@
+<title>Onkel Jacek Radar</title>
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Onkel-Jacek-Variante des William-Radars: Leitfarbe Gold (Olli). Layout: eine ruhige Spalte wie ein Redaktions-Briefing – oben die Empfehlung, darunter die gerankte Empfehlungsliste */
+:root {
+  --bg: #f4f3f0; --surface: #ffffff; --ink: #17181b; --muted: #61636b; --line: #e1dfd9;
+  --accent: #a67c00; --gold-1: #f6e27a; --gold-2: #d4af37; --gold-3: #8a6a12; --accent-ink: #1a1400; --hoch: #1f8a4c; --mittel: #9a6b00; --niedrig: #8a8d96;
+  --hoch-bg: #e3f3ea; --mittel-bg: #fbf0d6; --niedrig-bg: #eeeff2; --chip: #f0eee9;
+  --display: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121316; --surface: #1b1d21; --ink: #ecebe7; --muted: #a2a4ab; --line: #2c2f35;
+  --accent: #e6c35c; --gold-1: #fff1a8; --gold-2: #e6c35c; --gold-3: #b8902a; --accent-ink: #1a1400; --hoch: #5fd394; --mittel: #f2c14e; --niedrig: #9a9da6;
+  --hoch-bg: #17301f; --mittel-bg: #33290f; --niedrig-bg: #24262b; --chip: #24262b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121316; --surface: #1b1d21; --ink: #ecebe7; --muted: #a2a4ab; --line: #2c2f35;
+  --accent: #e6c35c; --gold-1: #fff1a8; --gold-2: #e6c35c; --gold-3: #b8902a; --accent-ink: #1a1400; --hoch: #5fd394; --mittel: #f2c14e; --niedrig: #9a9da6;
+  --hoch-bg: #17301f; --mittel-bg: #33290f; --niedrig-bg: #24262b; --chip: #24262b; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
+.wrap > * { min-width: 0; }
+.item > *, .top > *, .tip > * { min-width: 0; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 8vw, 60px); line-height: .95; margin: 4px 0 0; letter-spacing: .01em; text-transform: uppercase; }
+h1 span { color: var(--accent); background: linear-gradient(100deg, var(--gold-3), var(--gold-2) 35%, var(--gold-1) 55%, var(--gold-2) 75%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.top { border: 1px solid var(--gold-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-2) 35%, transparent); }
+.bar { background: linear-gradient(90deg, var(--gold-3), var(--gold-2), var(--gold-1)) !important; }
+.copy { background: linear-gradient(100deg, var(--gold-2), var(--gold-1)) !important; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 26px; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 12px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 6px 0 0; }
+select { font: inherit; font-weight: 600; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { background: var(--ink); color: var(--bg); border-radius: 14px; padding: 22px 22px 20px; display: grid; gap: 16px; }
+.top .eyebrow { color: var(--accent); }
+.tip { display: grid; gap: 6px; }
+.tip + .tip { border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); padding-top: 14px; }
+.tip-title { font-family: var(--display); font-size: clamp(22px, 4.6vw, 30px); line-height: 1.1; text-transform: uppercase; }
+.tip-src { font-size: 14px; opacity: .8; }
+.tip-src a { color: inherit; }
+.copy { justify-self: start; display: inline-flex; gap: 8px; align-items: center; font: inherit; font-size: 13px; font-weight: 600;
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+
+ol.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; }
+.rank { grid-row: span 4; font-family: var(--display); font-size: 34px; line-height: 1; color: var(--muted); }
+.item.hoch .rank { color: var(--accent); }
+.vt { font-weight: 700; font-size: 16px; line-height: 1.35; min-width: 0; }
+.vt a { color: inherit; text-decoration: none; }
+.vt a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.meta .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.kanal { font-weight: 600; color: var(--ink); }
+.pill { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; }
+.pill.hoch { background: var(--hoch-bg); color: var(--hoch); }
+.pill.mittel { background: var(--mittel-bg); color: var(--mittel); }
+.pill.niedrig { background: var(--niedrig-bg); color: var(--niedrig); }
+.lang { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 6px; color: var(--ink); background: var(--surface); }
+.lang.en { border-color: var(--muted); }
+.txt { margin: 4px 0 0; min-width: 0; }
+.why { margin: 0; font-size: 13.5px; color: var(--muted); min-width: 0; }
+.why b { color: var(--ink); font-weight: 600; }
+
+.kand { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.k { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.k-name { font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+.k-name small { font-weight: 600; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.k a { color: var(--ink); font-size: 14px; line-height: 1.4; }
+.k p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.hinweis { font-size: 12px; font-weight: 600; background: var(--chip); border-radius: 6px; padding: 3px 8px; justify-self: start; }
+
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+th.n { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+.bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-left: 8px; }
+
+.leer { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 22px; color: var(--muted); }
+footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+.vt, .k a, .tip-title, .txt, .why { overflow-wrap: anywhere; }
+.copy, select { min-height: 44px; }
+@media (max-width: 600px) {
+  body { font-size: 15.5px; }
+  .wrap { padding-block: 18px 48px; gap: 26px; }
+  header { display: grid; gap: 12px; }
+  header label { width: 100%; }
+  select { width: 100%; font-size: 16px; }
+  h2 { font-size: 22px; margin-bottom: 10px; }
+  .top { padding: 18px 16px; border-radius: 12px; }
+  .copy { width: 100%; justify-content: center; font-size: 14px; }
+  .item { grid-template-columns: 1fr; padding: 14px 14px 12px; gap: 6px; }
+  .rank { grid-row: auto; font-size: 15px; font-family: var(--body); font-weight: 700; color: var(--muted);
+    display: flex; align-items: center; gap: 8px; }
+  .rank::before { content: "Platz"; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+  .item.hoch .rank { color: var(--accent); }
+  .vt { font-size: 16.5px; }
+  .vt a { display: block; padding-block: 2px; }
+  .meta { gap: 6px 8px; }
+  .meta .num { background: var(--chip); border-radius: 6px; padding: 2px 7px; }
+  .kand { grid-template-columns: 1fr; }
+  .k a { font-size: 15px; padding-block: 2px; }
+  /* Bilanz als Liste statt breiter Tabelle */
+  .tbl { overflow: visible; }
+  table, thead, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: 0; }
+  td { border: 0; padding: 0; white-space: normal; }
+  td:first-child { font-weight: 700; }
+  td.n { text-align: right; }
+  td:nth-child(2)::after { content: " Reactions"; color: var(--muted); font-family: var(--body); font-size: 12px; }
+  td:nth-child(3) { grid-column: 2; grid-row: 1; }
+  td:nth-child(3)::after { content: " Ø"; color: var(--muted); font-family: var(--body); font-size: 12px; }
+  td:nth-child(2) { grid-column: 1; text-align: left; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  td:nth-child(4) { grid-column: 2; text-align: right !important; }
+  .bar { max-width: 56px; }
+  footer { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) { .item, .k { transition: border-color .15s; } .item:hover, .k:hover { border-color: var(--accent); } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Onkel Jacek · nur deutschsprachig · jeden Abend um 20 Uhr</div>
+      <h1>Onkel Jacek <span>Radar</span></h1>
+      <p class="sub" id="stand">Lädt die neueste Liste …</p>
+    </div>
+    <label class="eyebrow" for="tag" style="display:grid;gap:6px">Tag
+      <select id="tag" disabled><option>–</option></select>
+    </label>
+  </header>
+
+  <section class="top" id="top" hidden aria-labelledby="top-h">
+    <div class="eyebrow" id="top-h">Top-Empfehlung heute</div>
+    <div id="tips"></div>
+  </section>
+
+  <section aria-labelledby="neu-h">
+    <h2 id="neu-h">Empfehlungen – gerankt</h2>
+    <ol class="list" id="liste"><li class="leer">Hier erscheinen jeden Abend die bis zu 10 besten neuen deutschsprachigen Videos der Kanäle, auf die Olli schon reagiert hat – gerankt nach Reaction-Potenzial, mit Inhalt in 2–3 Sätzen.</li></ol>
+  </section>
+
+  <footer>Quelle: öffentliche YouTube-Daten. Inhalte stammen aus Titel und Beschreibung der Videos. Erstellt vom Research-Agent in Renes Team.</footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => (n ?? 0).toLocaleString("de-DE");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const tage = new Map();
+let aktuell = null;
+
+function link(href, text) {
+  const a = el("a", null, text);
+  if (/^https:\/\/(youtu\.be|www\.youtube\.com)\//.test(href || "")) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
+  return a;
+}
+
+function sprachTag(s) {
+  const map = { de: ["DE", "Deutsch"], en: ["EN", "Englisch"] };
+  const [kurz, lang] = map[s] || ["?", "Sprache unbekannt"];
+  const t = el("span", "lang " + (s || ""), kurz); t.title = lang; t.setAttribute("aria-label", lang);
+  if (!map[s]) t.hidden = true;
+  return t;
+}
+
+function render(d) {
+  const datum = new Date(d.datum + "T12:00:00");
+  $("stand").textContent = datum.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+    + " · " + (d.videos || []).length + " Empfehlungen, nach Reaction-Potenzial gerankt";
+
+  const tips = $("tips"); tips.replaceChildren();
+  (d.top || []).forEach((t) => {
+    const box = el("div", "tip");
+    box.append(el("div", "tip-title", t.titelvorschlag));
+    const src = el("div", "tip-src"); src.append("Quelle: ", link(t.link, t.titel), t.kanal ? " · " + t.kanal : "");
+    box.append(src);
+    const b = el("button", "copy", "Titel kopieren"); b.type = "button";
+    b.addEventListener("click", () => {
+      navigator.clipboard.writeText(t.titelvorschlag).then(() => { b.textContent = "Kopiert"; setTimeout(() => b.textContent = "Titel kopieren", 1600); })
+        .catch(() => { const r = document.createRange(); r.selectNodeContents(box.firstChild); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+    });
+    box.append(b); tips.append(box);
+  });
+  $("top").hidden = !(d.top || []).length;
+
+  const liste = $("liste"); liste.replaceChildren();
+  if (!(d.videos || []).length) liste.append(el("li", "leer", "Keine neuen Videos der Quellkanäle in den letzten 4 Tagen."));
+  (d.videos || []).forEach((v, i) => {
+    const pot = (v.potenzial || "mittel").toLowerCase();
+    const li = el("li", "item " + pot);
+    li.append(el("div", "rank", String(i + 1)));
+    const t = el("div", "vt"); t.append(link(v.link, v.titel)); li.append(t);
+    const m = el("div", "meta");
+    m.append(el("span", "kanal", v.kanal), sprachTag(v.sprache), el("span", "pill " + pot, pot),
+      el("span", "num", fmt(v.aufrufe) + " Aufrufe"), el("span", "num", fmt(v.aufrufe_pro_std) + "/Std"),
+      el("span", "num", "vor " + v.alter_std + " Std"), el("span", "num", v.laenge_min + " Min"));
+    li.append(m);
+    li.append(el("p", "txt", v.inhalt));
+    const w = el("p", "why"); w.append(el("b", null, "Warum Reaction: "), v.warum || ""); li.append(w);
+    liste.append(li);
+  });
+}
+
+function auswahl() {
+  const sel = $("tag"); const ids = [...tage.keys()].sort().reverse();
+  const vorher = sel.value;
+  sel.replaceChildren(...ids.map((id) => { const o = el("option", null, new Date(id + "T12:00:00").toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })); o.value = id; return o; }));
+  sel.disabled = !ids.length;
+  const ziel = ids.includes(vorher) && aktuell ? vorher : ids[0];
+  if (ziel) { sel.value = ziel; aktuell = ziel; render(tage.get(ziel)); }
+}
+
+$("tag").addEventListener("change", (e) => { aktuell = e.target.value; render(tage.get(aktuell)); });
+
+const DATEN = [{"datum": "2026-11-29", "erstellt": "2026-11-29T19:10", "top": [{"titelvorschlag": "Apored & ABK komplett exposed! Jetzt ist es vorbei..", "titel": "Damit wurden Apored, ABK und Maya nun komplett exposed! | Langlebepapa wird Bewährung bekommen!", "kanal": "Der heilige Ofenkäse", "link": "https://youtu.be/W3LDPmIfWo4"}, {"titelvorschlag": "MiiMii wegen Apored vor GERICHT! Das wird richtig teuer..", "titel": "MiiMii wegen ApoRed vor Gericht!", "kanal": "WBS LEGAL", "link": "https://youtu.be/Qh_3TEd0y9w"}], "videos": [{"titel": "Damit wurden Apored, ABK und Maya nun komplett exposed! | Langlebepapa wird Bewährung bekommen!", "sprache": "de", "kanal": "Der heilige Ofenkäse", "link": "https://youtu.be/W3LDPmIfWo4", "alter_std": 48, "aufrufe": 225249, "aufrufe_pro_std": 4693, "laenge_min": 19.9, "potenzial": "hoch", "inhalt": "Laut Titel geht es um neue Exposés gegen ApoRed, ABK und Maya, dazu um die Frage, ob Langlebepapa mit Bewährung davonkommt. Ofenkäse korrigiert in der Beschreibung selbst eine Namensverwechslung (Maya statt Nele).", "warum": "ApoRed und ABK sind gerade Ollis laufende Themen, und Ofenkäse ist mit 25 Reactions in 6 Monaten seine stärkste Quelle (Faktor 1,35)."}, {"titel": "MiiMii wegen ApoRed vor Gericht!", "sprache": "de", "kanal": "WBS LEGAL", "link": "https://youtu.be/Qh_3TEd0y9w", "alter_std": 96, "aufrufe": 419219, "aufrufe_pro_std": 4367, "laenge_min": 24.7, "potenzial": "hoch", "inhalt": "Die Anwälte von WBS ordnen ein, dass MiiMii wegen seiner Entschuldigungs-Reihe an ApoRed vor Gericht steht. Laut Beschreibung geht es um Teil 21 und den Vorwurf, ApoRed habe ein Telefonat der mutmaßlich Betroffenen zurechtgeschnitten; für ApoRed gilt die Unschuldsvermutung.", "warum": "MiiMii × ApoRed ist eines von Ollis stärksten Themen (Faktor 1,9), und Gericht ist der nächste Akt nach seinem Video vom 25.11."}, {"titel": "Da lacht selbst sein Gesprächspartner – Langlebepapas oscarreife „Reue“", "sprache": "de", "kanal": "Der heilige Ofenkäse", "link": "https://youtu.be/WhS8wBlJX2g", "alter_std": 24, "aufrufe": 162312, "aufrufe_pro_std": 6763, "laenge_min": 27.4, "potenzial": "hoch", "inhalt": "Ofenkäse nimmt Langlebepapas öffentliche „Reue“ nach dem Urteil auseinander. Laut Kapiteln folgen Teile zu KuchenTV (ab 8:49) und Emmi (ab 17:13).", "warum": "Frisch, schnellstes Video im Feld (6.763/Std), mit Langlebepapa, KuchenTV und Emmi gleich drei Olli-Themen in einem Video."}, {"titel": "ApoRed: 10.000 € am TAG?! Doch er übersieht etwas! | Polizist analysiert", "sprache": "de", "kanal": "Dom Wolf", "link": "https://youtu.be/Z9gGtlbhyZ8", "alter_std": 3, "aufrufe": 3494, "aufrufe_pro_std": 1165, "laenge_min": 19.7, "potenzial": "hoch", "inhalt": "ApoRed kündigt an, Casino-Streamer zu werden, und behauptet, damit fünfstellige Beträge pro Tag zu verdienen. Dom Wolf prüft als Polizist, ob ApoRed das aus dem Ausland für deutsches Publikum überhaupt darf und ob ihn das wieder ins Visier deutscher Behörden bringt.", "warum": "Ganz frisch und ein neuer ApoRed-Aufhänger. Wer zuerst reagiert, hat den Vorteil, und ApoRed + Ermittlungen läuft bei Olli überdurchschnittlich (Faktor 1,3)."}, {"titel": "Friendly Fire Boykott wegen Gnu und HandOfBlood? | Monte vs. Veni | KuchenTV mit Kritik an Navex", "sprache": "de", "kanal": "Streaven", "link": "https://youtu.be/3Dkxt_1Dlfc", "alter_std": 48, "aufrufe": 130590, "aufrufe_pro_std": 2721, "laenge_min": 18.6, "potenzial": "hoch", "inhalt": "Streavens News-Runde: Boykottaufrufe gegen Friendly Fire wegen Gnu und HandOfBlood (ab 13:43), MontanaBlack gegen Veni und KuchenTVs Kritik an Ofenkäse und Navex. Dazu, dass Jessie Bluegrey vorerst aufhört.", "warum": "Gnu (Faktor 1,6) und HandOfBlood (1,3) gehören zu Ollis besten Themen. Ein News-Mix liefert gleich mehrere Aufhänger."}, {"titel": "APORED: Hat er uns ALLE getäuscht? Auch Miimii in der Kritik! | Polizist analysiert", "sprache": "de", "kanal": "Dom Wolf", "link": "https://youtu.be/oGhRDnVm1k4", "alter_std": 96, "aufrufe": 26805, "aufrufe_pro_std": 279, "laenge_min": 33.4, "potenzial": "mittel", "inhalt": "Dom Wolf analysiert MiiMiis Recherche zu ApoRed aus Polizeisicht: Beweiswert von Tonaufnahmen, fehlender Kontext, widersprüchliche Aussagen. Er kritisiert auch MiiMii, weil der relevante Aufnahmen erst Wochen später veröffentlicht.", "warum": "Passt direkt an Ollis MiiMii-Video vom 25.11. an. Es läuft aber langsam, also eher als Ergänzung."}, {"titel": "ABK hier hast du dein Statement :)", "sprache": "de", "kanal": "Navex", "link": "https://youtu.be/dTdbD9g-rhY", "alter_std": 96, "aufrufe": 84241, "aufrufe_pro_std": 878, "laenge_min": 8.2, "potenzial": "mittel", "inhalt": "Navex antwortet auf ABK und Hige und auf deren Aussagen gegen ihn. Laut Beschreibung spendet er die Einnahmen aus dem Video komplett.", "warum": "ABK ist bei Olli gerade Dauerthema (28. und 29.11.), und Navex läuft gut als Quelle (Faktor 1,26). Mit 8 Min ist das Video aber kurz."}, {"titel": "EMMI, bitte hör auf..", "sprache": "de", "kanal": "Anni Die Ente", "link": "https://youtu.be/hcmmXtKPyPY", "alter_std": 24, "aufrufe": 155560, "aufrufe_pro_std": 6482, "laenge_min": 29.1, "potenzial": "mittel", "inhalt": "Laut Titel richtet sich Anni direkt an Emmi und bittet sie aufzuhören. Die Beschreibung gibt außer einem Disclaimer keinen Inhalt her.", "warum": "Sehr schnell (6.482/Std) und eine direkte Fortsetzung von Ollis Emmi-Video. Die Anni-Saga läuft bei ihm aber nur durchschnittlich (Faktor 1,0)."}, {"titel": "Das war's mit den Anni-Files..", "sprache": "de", "kanal": "Jay Jay Riddle", "link": "https://youtu.be/8IA8rMI2B_I", "alter_std": 48, "aufrufe": 185680, "aufrufe_pro_std": 3868, "laenge_min": 33.6, "potenzial": "mittel", "inhalt": "Laut Titel beendet Jay Riddle seine Reihe „Anni-Files“. Die Beschreibung enthält nur Werbung und einen Satire-Disclaimer.", "warum": "Jay Riddle ist eine von Ollis Stammquellen, und ein Abschluss der Reihe ist ein klarer Aufhänger für „Worte zu …“."}, {"titel": "KuchenTV verliert gegen Langlebepapa!", "sprache": "de", "kanal": "WBS LEGAL", "link": "https://youtu.be/uXig3NVf7IQ", "alter_std": 72, "aufrufe": 158552, "aufrufe_pro_std": 2202, "laenge_min": 25.3, "potenzial": "mittel", "inhalt": "Laut Titel hat KuchenTV einen Rechtsstreit gegen Langlebepapa verloren, und WBS ordnet das Urteil ein. Die Beschreibung enthält nur Kanalwerbung.", "warum": "Gericht plus Langlebepapa (Faktor 1,15) ist ein klassisches Olli-Thema, KuchenTV ist er schon öfter angegangen."}]}, {"datum": "2026-11-18", "erstellt": "2026-11-18T02:14", "top": [{"titelvorschlag": "Apored von Interpol verhaftet?.. Was ist da los!", "titel": "Apored von Interpol verhaftet? | Langlebepapa doppelt beim Lügen erwischt | Mowky Update", "kanal": "Der heilige Ofenkäse", "link": "https://youtu.be/5mHy1B_pY-Y"}, {"titelvorschlag": "JP's Comeback ist so heuchlerisch..", "titel": "JP Kraemers heuchlerisches Comeback!", "kanal": "WBS LEGAL", "link": "https://youtu.be/E0TJ9uUyIGo"}], "videos": [{"titel": "Apored von Interpol verhaftet? | Langlebepapa doppelt beim Lügen erwischt | Mowky Update", "sprache": "de", "kanal": "Der heilige Ofenkäse", "link": "https://youtu.be/5mHy1B_pY-Y", "alter_std": 15, "aufrufe": 295252, "aufrufe_pro_std": 19683, "laenge_min": 23.0, "potenzial": "hoch", "inhalt": "Laut Titel: Gerüchte, ApoRed sei per Interpol verhaftet worden, Langlebepapa soll zweimal beim Lügen erwischt worden sein, dazu ein Mowky-Update. Die Beschreibung enthält nur Partner und Hilfetelefon.", "warum": "Ofenkäse ist Ollis häufigste Quelle (14 Reactions) und ApoRed sein Dauerthema; das Video läuft mit fast 20.000 Aufrufen/Std."}, {"titel": "JP Kraemer Comeback | Annis Statement zu Mowky | MontanaBlack über Shurjokas Crashout zu Anni & Co.", "sprache": "de", "kanal": "Streaven", "link": "https://youtu.be/H31IRqyLEdo", "alter_std": 24, "aufrufe": 151656, "aufrufe_pro_std": 6319, "laenge_min": 36.3, "potenzial": "hoch", "inhalt": "Szene-News laut Zeitstempeln: JP Performance meldet sich zurück, unsympathischTV über Anni und Mowky, MontanaBlack über Shurjokas Rants, MckyTV über Mowky.", "warum": "Streaven lief bei Olli stark (Ø 51.000, 5 Reactions) und bündelt drei laufende Themen, zu denen Olli schon Videos gemacht hat."}, {"titel": "JP Kraemers heuchlerisches Comeback!", "sprache": "de", "kanal": "WBS LEGAL", "link": "https://youtu.be/E0TJ9uUyIGo", "alter_std": 24, "aufrufe": 178673, "aufrufe_pro_std": 7445, "laenge_min": 20.8, "potenzial": "hoch", "inhalt": "Die Anwälte von WBS LEGAL schauen JP Kraemers Comeback-Video „Ein Wort von mir“ und kritisieren, was er darin über seine Noch-Ehefrau verschweigt.", "warum": "Olli hat schon auf JPs Statement reagiert („Ich kann Jp’s Statement nicht verstehen..“), das ist die direkte Fortsetzung mit rechtlicher Einordnung."}, {"titel": "KuchenTV auf dem HEISSEN STUHL! Jetzt wird es UNANGENEHM!", "sprache": "de", "kanal": "Dom Wolf", "link": "https://youtu.be/_PgbSCPI_l8", "alter_std": 8, "aufrufe": 16109, "aufrufe_pro_std": 2014, "laenge_min": 108.8, "potenzial": "mittel", "inhalt": "Polizist Dom Wolf interviewt KuchenTV zu seiner Vergangenheit, Verurteilungen, dem Streit mit Shurjoka und öffentlicher Kritik. Über 100 Minuten lang.", "warum": "Dom Wolf lief bei Olli gut (Apored-Ermittlungen, 49.000), KuchenTV im Kreuzverhör bietet viele Clip-Momente – aber sehr lang."}, {"titel": "Langlebepapa: KEIN GEFÄNGNIS trotz Verurteilung?! | Polizist erklärt", "sprache": "de", "kanal": "Dom Wolf", "link": "https://youtu.be/A0dlwkacjsg", "alter_std": 24, "aufrufe": 17249, "aufrufe_pro_std": 719, "laenge_min": 23.2, "potenzial": "mittel", "inhalt": "Dom Wolf erklärt, ob Langlebepapa nach der Verurteilung zu 15 Monaten ohne Bewährung (AG Hamburg, 13.11.) wirklich ins Gefängnis muss oder per Berufung entgehen kann.", "warum": "Langlebepapa/Gericht passt zu Ollis Knast-/Prozess-Videos, läuft aber noch langsam."}, {"titel": "Hige TV: Mit einer 13-Jährigen geflirtet?! ABK deckt Widersprüche auf | Polizist analysiert", "sprache": "de", "kanal": "Dom Wolf", "link": "https://youtu.be/esUiaMwLgVU", "alter_std": 24, "aufrufe": 0, "aufrufe_pro_std": 0, "laenge_min": 25.9, "potenzial": "mittel", "inhalt": "Dom Wolf analysiert ABKs Vorwürfe gegen Hige TV (mutmaßliche Chats mit einer damals 13-Jährigen, verschwundenes Video, heimliche Aufnahmen) und mögliche strafrechtliche Folgen.", "warum": "ABK und Hige kamen bei Olli schon vor (Streaven-Quelle); heikles Thema, Aufrufzahl noch nicht sichtbar."}, {"titel": "Der Hype um GTA 6 ist BEISPIELLOS - Gronkh Reaction", "sprache": "de", "kanal": "GronkhReacts", "link": "https://youtu.be/P_-O4rIhAZs", "alter_std": 24, "aufrufe": 266783, "aufrufe_pro_std": 11116, "laenge_min": 58.1, "potenzial": "niedrig", "inhalt": "Gronkh reagiert auf ein Video über den Hype um GTA 6.", "warum": "Gronkh kam bei Olli nur mit Drama-Themen vor; GTA-Hype ist Gaming ohne Aufhänger."}, {"titel": "Tonfa in Deutschland: Besitz erlaubt, Führen verboten? Das sagt das Gesetz - Polizist erklärt", "sprache": "de", "kanal": "Dom Wolf", "link": "https://youtu.be/zPoZ8LzMUy4", "alter_std": 12, "aufrufe": 1629, "aufrufe_pro_std": 136, "laenge_min": 20.4, "potenzial": "niedrig", "inhalt": "Dom Wolf erklärt die Rechtslage zu Tonfa und Schlagstock in Deutschland.", "warum": "Lehrvideo ohne Szene-Bezug."}]}];
+DATEN.forEach((d) => { if (d && d.datum) tage.set(d.datum, d); });
+if (!tage.size) $("stand").textContent = "Noch keine Liste vorhanden.";
+else auswahl();
+</script>
