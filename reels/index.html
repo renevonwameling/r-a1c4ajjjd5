@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reel-Radar</title>
+<style>
+  :root { --gold: #d4af37; --gold2: #f3d77a; --bg: #0e0d0b; --karte: #1a1814; --linie: #3a3426; --text: #f2ede0; --leise: #a59d88; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(14,13,11,.96); border-bottom: 1px solid var(--linie); padding: 14px 18px 0; backdrop-filter: blur(6px); }
+  h1 { margin: 0 0 2px; font-size: 22px; letter-spacing: .5px; background: linear-gradient(90deg, var(--gold), var(--gold2), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .unter { color: var(--leise); font-size: 13px; margin-bottom: 10px; }
+  .unter a { color: var(--gold2); }
+  nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; }
+  nav button { flex: none; background: var(--karte); color: var(--text); border: 1px solid var(--linie); border-radius: 999px; padding: 8px 14px; font: inherit; cursor: pointer; white-space: nowrap; }
+  nav button.an { border-color: var(--gold); color: var(--gold2); box-shadow: 0 0 0 1px var(--gold) inset; }
+  nav .zahl { display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--linie); font-size: 12px; }
+  main { padding: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; max-width: 1500px; margin: 0 auto; }
+  .karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: opacity .35s, transform .35s; }
+  .karte.weg { opacity: 0; transform: scale(.96); }
+  .kopf { padding: 12px 14px 8px; }
+  .kopf a { color: var(--gold2); text-decoration: none; font-weight: 600; }
+  .zahlen { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 13px; color: var(--leise); }
+  .zahlen b { color: var(--text); }
+  .bonus { color: var(--gold2) !important; }
+  .einbettung { position: relative; width: 100%; aspect-ratio: 9 / 15.5; background: #000; }
+  .einbettung iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .einbettung button { position: absolute; inset: 0; width: 100%; background: #000; color: var(--gold2); border: 0; font: inherit; font-size: 16px; cursor: pointer; }
+  .cap { padding: 8px 14px 0; font-size: 13px; color: var(--leise); max-height: 3.9em; overflow: hidden; }
+  .knoepfe { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; padding: 12px 14px 8px; }
+  .knoepfe button { font-size: 22px; padding: 10px 0; border-radius: 10px; border: 1px solid var(--linie); background: #231f18; color: var(--text); cursor: pointer; }
+  .knoepfe button:hover { border-color: var(--gold); }
+  .knoepfe .reagieren { background: linear-gradient(180deg, #e2c25a, #b8912a); color: #1a1408; border: 0; font-size: 15px; font-weight: 700; }
+  .falsch { padding: 0 14px 12px; font-size: 12.5px; color: var(--leise); }
+  .falsch select { background: var(--bg); color: var(--leise); border: 1px solid var(--linie); border-radius: 8px; padding: 4px 6px; font: inherit; max-width: 100%; }
+  .leer { grid-column: 1 / -1; text-align: center; color: var(--leise); padding: 60px 0; }
+  .hinweis { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #1a1408; padding: 10px 16px; border-radius: 10px; font-weight: 600; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .hinweis.da { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reel-Radar</h1>
+  <div class="unter">Stand <span id="stand"></span> · 👍 gut · 👎 nichts für mich · 🎬 reagiere ich drauf → landet geladen in der <a id="dropbox" target="_blank" rel="noopener">Dropbox</a></div>
+  <nav id="reiter"></nav>
+</header>
+<main id="liste"></main>
+<div class="hinweis" id="hinweis"></div>
+<script>
+const DATEN = {"stand": "2026-12-01 01:40", "kategorien": {"Arbeit, Auto & Straße": [{"code": "DgBX2RwOtYK", "konto": "fregepaul", "aufrufe": 958710, "follower": 449963, "tage": 9.1, "likes": 23863, "wert": 9.311, "caption": "", "kat": "Arbeit, Auto & Straße", "transkript": "So, Chad, jetzt könnte es emotional werden für den einen oder anderen. Wir gucken uns das mal an. Nach meinen Informationen haben wir jetzt hier eine Tür, durch die wir durchgehen können. Guckt euch das an, hier durch. W"}, {"code": "DgXcqdDIvZ-", "konto": "chrismayer.cy", "aufrufe": 167299, "follower": 34099, "tage": 1, "likes": 10512, "wert": 8.853, "caption": "Ausbeutung auf dem Rücken der schwächsten⁉️ #realtalk #meinung #gesellschaft #reaktion #reaction", "kat": "Arbeit, Auto & Straße", "transkript": "Schaut euch das mal an, danach reden wir. Was verdienst du denn hier? Wenig. 200 Euro, wo ich eigentlich meine Miete zahlen muss, eigentlich noch nebenher. Und nur den Lohn, den du hier verdienst, wie fühlt sich das für "}], "Beziehung & Dating": [{"code": "DgXb833IasX", "konto": "drk.lnge", "aufrufe": 237785, "follower": 5717, "tage": 1, "likes": 16941, "wert": 9.411, "caption": "#PaulWalker genau heute vor 13 Jahren 💔😔\n\n#essenmotorshow #fastandfurious", "kat": "Beziehung & Dating", "transkript": "Hey, hast du gedacht, du kannst gehen ohne auf Wiedersehen zu sagen? Ich habe immer gesagt, ich lebe mein Leben in Viertelmeilenschritten. Und ich glaube, deswegen waren wir Brüder. Weil es bei dir genauso war."}, {"code": "Dfz0C6EtOL7", "konto": "ryko.wav", "aufrufe": 250975, "follower": 285512, "tage": 14.3, "likes": 8900, "wert": 7.946, "caption": "", "kat": "Beziehung & Dating", "transkript": "Oh, ich glaub, der kleine Scheißer ist wachgegangen. Schön den Kaffee in der Windel gebröckelt, oder was, ne? Hast du Steuernummer? Ich will den Schachtrunner. Unser geplantes Wunder. Na, plant lange? Man plant einen Url"}], "Anzüglich & OnlyFans": [{"code": "DfciiRQIsL4", "konto": "hannemann_luebeck", "aufrufe": 518571, "follower": null, "tage": 23.4, "likes": 15102, "wert": 8.323, "caption": "", "kat": "Anzüglich & OnlyFans", "transkript": "Du kannst nicht so mit mir reden. Angefeuchtete Rasierpinsel. Schön rein oder was? Schön cremig drehen. Ich weiß, wie das funktioniert. Mein Pöpfer hat mir das gezeigt. Also nicht da. Es ist geil. Weißt du, das ist einfa"}], "Fremdschämen & Spinner": [{"code": "DgPdG9iOiV2", "konto": "fregepaul", "aufrufe": 685068, "follower": 449963, "tage": 3.6, "likes": 20030, "wert": 9.095, "caption": "", "kat": "Fremdschämen & Spinner", "transkript": "Es gibt am Flughafen zwei Arten von Leuten. Es gibt die Leute, die zum Flughafen fahren und es so timen, dass sie pünktlich durch die Sicherheitskontrolle kommen. Dann gehen sie zum Gate, holen sie vielleicht noch ein Wa"}, {"code": "DgKgq09Ozrb", "konto": "fregepaul", "aufrufe": 765486, "follower": 449963, "tage": 5.5, "likes": 28261, "wert": 9.085, "caption": "", "kat": "Fremdschämen & Spinner", "transkript": "Weihnachtsmärkte sind eine getarnte Veranstaltung, um sich gottlos, bodenlos, heftigst den Stiefel über den Kopf zu stülpen. Also Glühweinstände sind da überall und drumherum als Tarnung werden Holzfiguren und Kastaniens"}, {"code": "DgXQwgUIgjm", "konto": "fregepaul", "aufrufe": 378029, "follower": 449963, "tage": 1, "likes": 11761, "wert": 8.924, "caption": "", "kat": "Fremdschämen & Spinner", "transkript": "An alle Leute, die morgen ins Büro müssen, aber keinen Bock drauf haben, das jetzt für euch, schickt das so eurem Chef. Hallo Chef, mein Name ist Paul Frigge, ich überbringe diese Botschaft stellvertretend für deine Arbe"}, {"code": "DgUgiw_OSVX", "konto": "fregepaul", "aufrufe": 398135, "follower": 449963, "tage": 1.6, "likes": 16462, "wert": 8.832, "caption": "", "kat": "Fremdschämen & Spinner", "transkript": "So Freunde, ich mache jetzt einen Backflip auf Skiern. Ich habe das zwar noch nie gemacht, ich kann das eigentlich auch gar nicht, aber so soll es nicht sein, einfach Bauchmuskeln anspannen, Ohrnernwinkel nach hinten dre"}, {"code": "DgNNOKnO48X", "konto": "fregepaul", "aufrufe": 483892, "follower": 449963, "tage": 4.5, "likes": 14422, "wert": 8.721, "caption": "", "kat": "Fremdschämen & Spinner", "transkript": "Aber wusstest du, dass Skifahren nur erfunden wurde, weil die Leute nicht wussten, wie sie zum Après-Ski kommen? Und der erste Mensch auf Skiern war DJ Ötzi, der zu einer Hütte dann sich halt diese Skier unter die Füße g"}, {"code": "Df_ubXdOZE1", "konto": "fregepaul", "aufrufe": 407759, "follower": 449963, "tage": 9.7, "likes": 14639, "wert": 8.384, "caption": "", "kat": "Fremdschämen & Spinner", "transkript": "Ich respektiere extrem die Leute, die sich fernhalten von Social Media, von Gaming, ihr Leben einfach draußen leben, das echte Leben einfach annehmen, wie es ist, kommunizieren von Person zu Person und sich auch mal ansp"}, {"code": "DgFOM6CN__D", "konto": "ryko.wav", "aufrufe": 142625, "follower": 285512, "tage": 7.6, "likes": 2559, "wert": 7.719, "caption": "", "kat": "Fremdschämen & Spinner", "transkript": "Kannst du die Plorie nicht einfach fertig machen? Nein, das Schöne an der French Press ist ja, dass du dir Zeit lassen musst. Du kannst nicht einfach wild drauf losdrücken. Du brauchst ein bisschen Gefühl und den richtig"}], "Alltags-Comedy & Sketche": [{"code": "Df4vlkyuR9z", "konto": "fregepaul", "aufrufe": 2117776, "follower": 449963, "tage": 12.1, "likes": 64480, "wert": 9.858, "caption": "Danke", "kat": "Alltags-Comedy & Sketche", "transkript": "Wie geht's dir? Schön, dich zu... Morgen, Paul, was..."}, {"code": "DgCRQoSO-M7", "konto": "fregepaul", "aufrufe": 1388427, "follower": 449963, "tage": 8.7, "likes": 14354, "wert": 9.559, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Kurz umziehen, Schussweste, schutzsichere Schutzweste und... Schöner Stunt. Geiles Ding. Guck, wie ich das lenke. Geiler Stunt. Hui. Hui. Oh, oh, oh, oh. Was war das? What the fuck? War das ein Bug? Also da hat es ja kom"}, {"code": "DgUgbTnOkYn", "konto": "fregepaul", "aufrufe": 425775, "follower": 449963, "tage": 1.6, "likes": 11093, "wert": 8.929, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Aber wusstest du, Adi, Skilifte laufen ja komplett ohne Strom. Die laufen nur durch die Gravitation und durch die Rotationskraft. Kennst du aus dem Physikunterricht noch. Der Pendelschwung, die Pendelkraft zieht und drüc"}, {"code": "Df9ru8yoFe1", "konto": "chrismayer.cy", "aufrufe": 392729, "follower": 34099, "tage": 10.5, "likes": 19208, "wert": 8.919, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Schaut euch den mal an, danach reden wir. Ey Jungs, ich meine es jetzt wirklich ernst. Ich gebe euch Hausverbot oder du bestellst jetzt was. Deine Freunde essen was, aber du musst auch was essen. Sonst lasse ich dich ein"}, {"code": "DgA7JpbOzrq", "konto": "fregepaul", "aufrufe": 553838, "follower": 449963, "tage": 9.2, "likes": 10161, "wert": 8.705, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Boah, Digger, ich hab die Polizei getroffen! Habt ihr das gesehen? Setz Sterne! Setz Sterne! Habt ihr den Schuss gesehen? Uah! Uah! Wuh! Wuh! Wuh! Wuh! Okay, wir gehen auf den Schiff! Oh, Scheiße, jetzt ist mein Flugzeug"}, {"code": "DgU7CBNIfUS", "konto": "chrismayer.cy", "aufrufe": 115501, "follower": 34099, "tage": 1.5, "likes": 3651, "wert": 8.314, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Schaut euch den mal an, danach reden wir. Dürfen wir mit Ihnen ein Safe machen? Ja, wenn du Umsatz machst, bei mir gerne. Weißt du? Weil immer erstmal irgendwas bestellen, dann mache ich mit dir ein Safe. Können wir jetz"}, {"code": "DgNC9uLIclt", "konto": "chrismayer.cy", "aufrufe": 132082, "follower": 34099, "tage": 4.5, "likes": 7029, "wert": 8.144, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Schaut euch das mal an, danach reden wir. Hör mir jetzt ganz genau zu, was für abstoßende und ekelhafte Fantasien muss ein erwachsener Mann in seinem dreckigen Kopf haben, um ein junges Mädchen mitten am helllichten Tag "}, {"code": "DgPki2-Od7I", "konto": "fregepaul", "aufrufe": 169483, "follower": 449963, "tage": 3.6, "likes": 9831, "wert": 8.086, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "So Leute, ich zeige euch heute mal, warum wir alle mindestens einmal im Leben unseren größten Chaoten-Kumpel schnappen sollten, um mit ihm einen Tag Skifahren zu gehen. Wir haben uns warm gemacht und weil wir an Dummheit"}, {"code": "DgFW_Lnoxc5", "konto": "chrismayer.cy", "aufrufe": 125925, "follower": 34099, "tage": 7.5, "likes": 4399, "wert": 7.968, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Schaut euch das mal an, danach reden wir. Diese Mutter bricht ein großes Tabu. Ich bin Yvonne, Zweifachmama und bereue es, Mutter geworden zu sein. Und teilt ihre Gedanken ungefiltert auf ihrem Instagram-Kanal. Eigentlic"}, {"code": "DgItW7vONi3", "konto": "fregepaul", "aufrufe": 169498, "follower": 449963, "tage": 6.2, "likes": 7401, "wert": 7.941, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "So Leute, der Daniel und ich, wir zeigen euch jetzt mal, wie man wie richtige Chaoten-Ski fährt. Also wichtig ist erstmal, dass die Brille nach hinten schlenkt. So, Handschuhe aus, Stöcke ein bisschen weiter unten. Und d"}, {"code": "DgDKbKHNS6t", "konto": "ryko.wav", "aufrufe": 177950, "follower": 285512, "tage": 8.4, "likes": 5720, "wert": 7.897, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Hör mal, Kippenholen hat aber lang gedauert. Mensch, Vater, warst du auf Weltreise oder was? Komm rein. Ach, deswegen die Gänseperlone. Ich dachte, wir haben Winter angefangen. Schwiegermuddi, schade, dass wir uns sehen."}, {"code": "Dfw9ppoN2zq", "konto": "ryko.wav", "aufrufe": 107905, "follower": 285512, "tage": 15.4, "likes": 2302, "wert": 7.39, "caption": "", "kat": "Alltags-Comedy & Sketche", "transkript": "Oh, ich habe einen Krampf im Fuß. Oh nein! Was geht ab, Langen? Mein Name ist Raiko und herzlich willkommen zur fünften Folge von Ruhrpott 100. Heute sind wir bei Sweet Pole Flow. Yes! Ich habe wirklich richtig Bock. Auf"}]}};
+const CFG = {"url": "", "key": "", "dropbox": "https://www.dropbox.com/scl/fo/0c2sl4lha7ed6so01z4w4/ANicjrvrDdwSCK_ZwiS-EX4?rlkey=xfl4kn15yab158ws4xpezwvbs&dl=0"};
+const KATS = Object.keys(DATEN.kategorien || {});
+const KURZ = {"Arbeit, Auto & Straße": "🔧 Arbeit, Auto & Straße", "Alltags-Comedy & Sketche": "😂 Alltags-Comedy", "Beziehung & Dating": "💍 Beziehung & Dating", "Fremdschämen & Spinner": "🤡 Fremdschämen & Spinner", "Anzüglich & OnlyFans": "🔥 Anzüglich & OnlyFans"};
+const erledigt = new Set(JSON.parse(localStorage.getItem("erledigt") || "[]"));
+let aktiv = localStorage.getItem("reiter") || KATS[0];
+if (!KATS.includes(aktiv)) aktiv = KATS[0];
+
+const zahl = n => n == null ? "–" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " Mio." : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(n);
+const offen = k => (DATEN.kategorien[k] || []).filter(r => !erledigt.has(r.code));
+
+async function supabase(methode, pfad, body) {
+  if (!CFG.url) return null;
+  const r = await fetch(CFG.url + "/rest/v1/" + pfad, {method: methode, headers: {apikey: CFG.key, Authorization: "Bearer " + CFG.key, "Content-Type": "application/json", Prefer: "return=minimal"}, body: body ? JSON.stringify(body) : undefined});
+  if (!r.ok) throw new Error(r.status);
+  return methode === "GET" ? r.json() : null;
+}
+
+function hinweis(t) { const h = document.getElementById("hinweis"); h.textContent = t; h.classList.add("da"); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove("da"), 1800); }
+
+function reiter() {
+  const nav = document.getElementById("reiter"); nav.innerHTML = "";
+  for (const k of KATS) {
+    const b = document.createElement("button");
+    b.className = k === aktiv ? "an" : "";
+    b.innerHTML = (KURZ[k] || k) + '<span class="zahl">' + offen(k).length + "</span>";
+    b.onclick = () => { aktiv = k; localStorage.setItem("reiter", k); zeichnen(); scrollTo(0, 0); };
+    nav.appendChild(b);
+  }
+}
+
+function karte(r) {
+  const d = document.createElement("article"); d.className = "karte";
+  const fak = r.follower ? r.aufrufe / r.follower : null;
+  d.innerHTML = `
+    <div class="kopf"><a href="https://www.instagram.com/${r.konto}/" target="_blank" rel="noopener">@${r.konto}</a>
+      <div class="zahlen"><span><b>${zahl(r.aufrufe)}</b> Aufrufe</span><span>vor <b>${Math.round(r.tage)}</b> Tagen</span><span><b>${zahl(r.follower)}</b> Follower</span>
+      ${fak && fak >= 3 ? `<span class="bonus">⚡ ${Math.round(fak)}× mehr Aufrufe als Follower</span>` : ""}</div></div>
+    <div class="einbettung"><button>▶ Reel laden</button></div>
+    <div class="cap"></div>
+    <div class="knoepfe"><button title="gut" data-b="gut">👍</button><button title="nichts für mich" data-b="schlecht">👎</button><button class="reagieren" data-b="reaktion">🎬 Reagiere ich</button></div>
+    <div class="falsch">Falsche Kategorie? <select><option value="">verschieben nach …</option>${KATS.filter(k => k !== r.kat).map(k => `<option>${k}</option>`).join("")}</select></div>`;
+  d.querySelector(".cap").textContent = r.caption || "";
+  const e = d.querySelector(".einbettung");
+  const laden = () => { e.innerHTML = `<iframe src="https://www.instagram.com/reel/${r.code}/embed/" loading="lazy" allowfullscreen scrolling="no"></iframe>`; };
+  e.querySelector("button").onclick = laden;
+  d._laden = laden;
+  for (const b of d.querySelectorAll("[data-b]")) b.onclick = () => bewerten(r, b.dataset.b, null, d);
+  d.querySelector("select").onchange = ev => ev.target.value && bewerten(r, "falsche_kategorie", ev.target.value, d);
+  return d;
+}
+
+async function bewerten(r, bewertung, richtige, d) {
+  try { await supabase("POST", "bewertungen", {code: r.code, kat: r.kat, bewertung, richtige_kat: richtige}); }
+  catch (e) { hinweis("Speichern fehlgeschlagen – bitte nochmal"); return; }
+  if (bewertung === "falsche_kategorie") { hinweis("Danke – wird verschoben"); }
+  else {
+    erledigt.add(r.code); localStorage.setItem("erledigt", JSON.stringify([...erledigt]));
+    hinweis(bewertung === "reaktion" ? "🎬 Wird in die Dropbox geladen" : bewertung === "gut" ? "👍 Gemerkt" : "👎 Weg damit");
+    d.classList.add("weg"); setTimeout(() => { d.remove(); reiter(); if (!document.querySelector(".karte")) zeichnen(); }, 350);
+  }
+}
+
+function zeichnen() {
+  reiter();
+  const l = document.getElementById("liste"); l.innerHTML = "";
+  const rs = offen(aktiv);
+  if (!rs.length) { l.innerHTML = '<div class="leer">Alles durch in dieser Kategorie. Neue Vorschläge kommen mit dem nächsten Lauf.</div>'; return; }
+  rs.forEach((r, i) => { const d = karte(r); l.appendChild(d); if (i < 3) d._laden(); });
+  // weitere Reels automatisch laden, sobald sie ins Bild kommen
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target._laden(); io.unobserve(x.target); } }), {rootMargin: "300px"});
+  [...l.children].slice(3).forEach(d => io.observe(d));
+}
+
+document.getElementById("stand").textContent = DATEN.stand || "";
+document.getElementById("dropbox").href = CFG.dropbox || "#";
+zeichnen();
+// Bewertungen von anderen Geraeten (Handy/PC) ebenfalls ausblenden
+supabase("GET", "bewertungen?select=code,bewertung&bewertung=neq.falsche_kategorie").then(rows => {
+  if (!rows) return; let neu = false;
+  for (const x of rows) if (!erledigt.has(x.code)) { erledigt.add(x.code); neu = true; }
+  if (neu) { localStorage.setItem("erledigt", JSON.stringify([...erledigt])); zeichnen(); }
+}).catch(() => {});
+</script>
+</body>
+</html>
